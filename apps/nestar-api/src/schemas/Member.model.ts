@@ -76,7 +76,7 @@ const MemberSchema = new Schema(
 			default: 0,
 		},
 
-		memeberPoints: {
+		memberPoints: {
 			type: Number,
 			default: 0,
 		},
@@ -84,7 +84,7 @@ const MemberSchema = new Schema(
 			type: Number,
 			default: 0,
 		},
-		memBerViews: {
+		memberViews: {
 			type: Number,
 			default: 0,
 		},
