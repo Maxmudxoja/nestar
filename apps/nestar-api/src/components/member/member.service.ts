@@ -18,7 +18,9 @@ export class MemberService {
 		input.memberPassword = await this.authService.hashPassword(input.memberPassword);
 		try {
 			const result = await this.memberModel.create(input);
-			// TODO: Authentication via Token
+
+			result.accessToken = await this.authService.createToken(result);
+
 			return result;
 		} catch (err) {
 			console.error('Error in signup service :', err instanceof Error ? err.message : err);
@@ -48,6 +50,8 @@ export class MemberService {
 		if (!isMatch) {
 			throw new InternalServerErrorException(Message.INVALID_PASSWORD);
 		}
+
+		response.accessToken = await this.authService.createToken(response);
 
 		return response;
 	}
