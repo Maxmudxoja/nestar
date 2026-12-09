@@ -71,8 +71,8 @@ export class MemberService {
 		return 'getAllMembersByAdmin executed successfully';
 	}
 
-	public async updateMembersByAdmin(): Promise<string> {
-		console.log('Service: updateMembersByAdmin');
+	public async updateMemberByAdmin(): Promise<string> {
+		console.log('Service: updateMemberByAdmin');
 		return 'updateMembersByAdmin executed successfully';
 	}
 }
