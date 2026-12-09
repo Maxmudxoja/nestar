@@ -65,4 +65,14 @@ export class MemberService {
 		console.log('Service: getMember');
 		return 'Get Member executed successfully';
 	}
+
+	public async getAllMembersByAdmin(): Promise<string> {
+		console.log('Service: getAllMembersByAdmin');
+		return 'getAllMembersByAdmin executed successfully';
+	}
+
+	public async updateMembersByAdmin(): Promise<string> {
+		console.log('Service: updateMembersByAdmin');
+		return 'updateMembersByAdmin executed successfully';
+	}
 }
