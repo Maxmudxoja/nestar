@@ -1,3 +1,6 @@
+import { registerEnumType } from "@nestjs/graphql";
+
+
 export enum Message {
 	SOMETHING_WENT_WRONG = 'Something went wrong!',
 	NO_DATA_FOUND = 'No data found!',
@@ -20,3 +23,10 @@ export enum Message {
 	MEMBER_BLOCKED = 'MEMBER_BLOCKED',
 	INVALID_PASSWORD = 'INVALID_PASSWORD',
 }
+
+export enum Direction {
+	ASC = 1,
+	DESC = -1,
+}
+
+registerEnumType(Direction, { name: 'Direction' });
