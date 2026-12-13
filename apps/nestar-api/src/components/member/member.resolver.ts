@@ -2,6 +2,7 @@ import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { MemberService } from './member.service';
 import { LoginInput, MemberInput } from '../../libs/dto/member/member.input';
 import { Member } from '../../libs/dto/member/member';
+import { MemberUpdate } from '../../libs/dto/member/member.update';
 import { UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../auth/guards/auth.guard';
 import { AuthMember } from '../auth/decorators/authMember.decorator';
@@ -25,14 +26,6 @@ export class MemberResolver {
 		console.log('Mutattion: login');
 		return this.memberService.login(input);
 	}
-	@UseGuards(AuthGuard)
-	//Authenticated
-	@Mutation(() => String)
-	public async updateMember(@AuthMember('_id') memberId: ObjectId): Promise<string> {
-		console.log('Mutattion: updateMember');
-		console.log(memberId);
-		return this.memberService.updateMember();
-	}
 
 	@UseGuards(AuthGuard)
 	//Authenticated
@@ -43,7 +36,7 @@ export class MemberResolver {
 		return `Hi ${memberNick}`;
 	}
 
-	@Roles(MemberType.USER, MemberType.AGENT)
+	@Roles(MemberType.USER)
 	@UseGuards(RolesGuard)
 	//Authenticated
 	@Query(() => String)
@@ -51,6 +44,18 @@ export class MemberResolver {
 		console.log('Query: checkAuthRoles');
 
 		return `Hi ${authMember.memberNick}, you are ${authMember.memberType} and your id is ${authMember._id}`;
+	}
+
+	@UseGuards(AuthGuard)
+	//Authenticated
+	@Mutation(() => Member)
+	public async updateMember(
+		@Args('input') input: MemberUpdate,
+		@AuthMember('_id') memberId: ObjectId,
+	): Promise<Member> {
+		console.log('Mutattion: updateMember');
+		delete input._id;
+		return this.memberService.updateMember(memberId, input);
 	}
 
 	@Query(() => String)
